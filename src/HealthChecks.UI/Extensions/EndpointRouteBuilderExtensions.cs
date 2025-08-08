@@ -10,7 +10,7 @@ public static class EndpointRouteBuilderExtensions
 {
     public static IEndpointConventionBuilder MapHealthChecksUI(this IEndpointRouteBuilder builder, Action<Options>? setupOptions = null)
     {
-        var options = new Options();
+        var options = builder.ServiceProvider.GetRequiredService<IOptionsSnapshot<Options>>().Value;
         setupOptions?.Invoke(options);
 
         EnsureValidApiOptions(options);
